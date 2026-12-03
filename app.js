@@ -155,10 +155,17 @@ function initContactForm() {
       return;
     }
 
+    const subjectEl = document.getElementById("subject");
+    const subject = subjectEl ? subjectEl.value.trim() : "";
+    const messageBody = document.getElementById("message").value.trim();
+
     const params = {
       from_name: document.getElementById("from_name").value.trim(),
       from_email: document.getElementById("from_email").value.trim(),
-      message: document.getElementById("message").value.trim(),
+      subject: subject || "Contact portfolio",
+      message: subject
+        ? "[" + subject + "]\n\n" + messageBody
+        : messageBody,
     };
     params.reply_to = params.from_email;
 
@@ -200,6 +207,7 @@ function initCvDownload() {
   const downloadBtn = document.getElementById("downloadCV");
   if (!downloadBtn) return;
 
+  // Téléchargement synchrone (conserve le geste utilisateur ; pas de HEAD async)
   downloadBtn.addEventListener("click", (event) => {
     event.preventDefault();
 
