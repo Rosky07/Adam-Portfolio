@@ -3,15 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portfolio professionnel d'Adam Poussi - Développeur Web Full Stack et Data Analyst">
+    <meta name="description" content="Adam Poussi — Développeur web & data (DHIS2, applications web). Ouvert aux opportunités d'emploi et aux missions freelance en Côte d'Ivoire.">
+    <meta name="author" content="Adam Poussi">
+    <meta name="theme-color" content="#0a0909">
+    <link rel="canonical" href="https://rosky07.github.io/">
     <link rel="icon" type="image/png" href="./assets/logo1.PNG">
-    <title>Adam Poussi - Portfolio Développeur Web & Data</title>
+    <title>Adam Poussi — Développeur Web &amp; Data | Portfolio</title>
 
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Adam Poussi — Développeur Web &amp; Data">
+    <meta property="og:description" content="Portfolio : développement web, data et santé (DHIS2). Emploi &amp; freelance.">
+    <meta property="og:url" content="https://rosky07.github.io/">
+    <meta property="og:image" content="https://rosky07.github.io/assets/AdamP1.PNG">
+    <meta property="og:site_name" content="Adam Poussi Portfolio">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Adam Poussi — Développeur Web &amp; Data">
+    <meta name="twitter:description" content="Portfolio : développement web, data et santé (DHIS2). Emploi &amp; freelance.">
+    <meta name="twitter:image" content="https://rosky07.github.io/assets/AdamP1.PNG">
+
+    <!-- Données structurées -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://rosky07.github.io/#person",
+          "name": "Adam Poussi",
+          "url": "https://rosky07.github.io/",
+          "image": "https://rosky07.github.io/assets/AdamP1.PNG",
+          "jobTitle": "Développeur Web & Data Analyst",
+          "email": "mailto:roskyadam7@gmail.com",
+          "sameAs": [
+            "https://www.linkedin.com/in/adam-poussi-66218b9a",
+            "https://github.com/Rosky07",
+            "https://wa.me/2250758280357"
+          ],
+          "knowsAbout": ["Développement web", "DHIS2", "Analyse de données", "MySQL", "JavaScript", "Python"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://rosky07.github.io/#website",
+          "url": "https://rosky07.github.io/",
+          "name": "Adam Poussi — Portfolio",
+          "description": "Portfolio professionnel d'Adam Poussi, développeur web et data.",
+          "inLanguage": "fr-FR",
+          "publisher": { "@id": "https://rosky07.github.io/#person" }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts : Syne (titres) + Manrope (corps) — direction premium technique -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Liquid Glass art system -->
+    <link rel="stylesheet" href="./glass.css">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -22,13 +78,14 @@
                     colors: {
                         primary: '#ff8800',
                         'primary-light': '#ffaa44',
-                        secondary: '#7877c6',
-                        'bg-dark': '#0a0909',
+                        secondary: '#6b8f9e',
+                        'bg-dark': '#06070b',
                         'text-light': '#f1f1f1',
                         'text-gray': '#ccc',
                     },
                     fontFamily: {
-                        poppins: ['Poppins', 'sans-serif'],
+                        poppins: ['Manrope', 'sans-serif'],
+                        display: ['Syne', 'Manrope', 'sans-serif'],
                     },
                     animation: {
                         // Existantes (conservées : app.js peut les utiliser pour les toasts)
@@ -283,7 +340,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
 
-<body class="min-h-screen w-full overflow-x-hidden bg-bg-dark font-poppins text-text-light antialiased selection:bg-primary/30">
+<body class="art-glass min-h-screen w-full overflow-x-hidden bg-bg-dark font-poppins text-text-light antialiased selection:bg-primary/30">
 
     <!-- Lien d'évitement (accessibilité clavier) -->
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-white">Aller au contenu</a>
@@ -307,7 +364,7 @@
 
       <div
         id="landingContent"
-        class="relative m-auto flex w-full max-w-2xl flex-col items-center transition-all duration-500 ease-out"
+        class="glass-landing-card glass-landing-stage relative m-auto flex w-full max-w-2xl flex-col items-center transition-all duration-500 ease-out"
       >
         <!-- Portrait d'entrée -->
         <div
@@ -324,8 +381,8 @@
                 <span aria-hidden="true" class="h-px w-8 bg-primary/50"></span>Portfolio<span aria-hidden="true" class="h-px w-8 bg-primary/50"></span>
             </p>
 
-            <p id="landing-title" class="mb-4 text-4xl font-bold leading-tight sm:text-5xl md:text-6xl lg:text-7xl animate-fade-up motion-reduce:animate-none [animation-delay:450ms]">
-                <span class="bg-gradient-to-r from-primary via-white to-primary bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient motion-reduce:animate-none">Adam Poussi</span>
+            <p id="landing-title" class="mb-4 font-display text-4xl font-bold leading-tight sm:text-5xl md:text-6xl lg:text-7xl animate-fade-up motion-reduce:animate-none [animation-delay:450ms]">
+                <span class="shine-text">Adam Poussi</span>
             </p>
 
             <!-- Rôle qui s'écrit tout seul -->
@@ -338,11 +395,11 @@
 
             <!-- Boutons d'action -->
             <div class="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row animate-fade-up motion-reduce:animate-none [animation-delay:900ms]">
-                <button id="enterBtn" type="button" class="group relative inline-flex w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-full border-none bg-gradient-to-r from-primary to-primary-light px-8 py-4 text-base font-semibold text-white shadow-[0_10px_30px_rgba(255,136,0,0.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(255,136,0,0.6)] active:scale-95 sm:w-auto sm:text-lg before:pointer-events-none before:absolute before:inset-y-0 before:left-[-100%] before:w-full before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-all before:duration-700 before:content-[''] hover:before:left-full">
+                <button id="enterBtn" type="button" class="glass-btn group relative inline-flex w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-full border-none px-8 py-4 text-base font-semibold text-white active:scale-95 sm:w-auto sm:text-lg">
                     Découvrir mon portfolio
                     <i class="fas fa-arrow-down animate-bounce motion-reduce:animate-none" aria-hidden="true"></i>
                 </button>
-                <button id="landingContact" type="button" class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-4 text-base font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:border-secondary/60 hover:bg-white/10 hover:shadow-[0_8px_20px_-6px_rgba(120,119,198,0.7)] active:scale-95 sm:w-auto sm:text-lg">
+                <button id="landingContact" type="button" class="glass-btn-ghost inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-medium text-white active:scale-95 sm:w-auto sm:text-lg">
                     <i class="fas fa-envelope" aria-hidden="true"></i> Me contacter
                 </button>
             </div>
@@ -355,7 +412,7 @@
             href="https://wa.me/+2250758280357"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-gray-300 transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(120,119,198,0.7)] active:scale-95"
+            class="glass-chip flex h-11 w-11 items-center justify-center rounded-full text-gray-300 active:scale-95"
             aria-label="WhatsApp"
             ><i class="fab fa-whatsapp"></i
           ></a>
@@ -363,7 +420,7 @@
             href="https://www.linkedin.com/in/adam-poussi-66218b9a"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-gray-300 transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(120,119,198,0.7)] active:scale-95"
+            class="glass-chip flex h-11 w-11 items-center justify-center rounded-full text-gray-300 active:scale-95"
             aria-label="LinkedIn"
             ><i class="fab fa-linkedin"></i
           ></a>
@@ -371,7 +428,7 @@
             href="https://github.com/Rosky07"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-gray-300 transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(120,119,198,0.7)] active:scale-95"
+            class="glass-chip flex h-11 w-11 items-center justify-center rounded-full text-gray-300 active:scale-95"
             aria-label="GitHub"
             ><i class="fab fa-github"></i
           ></a>
@@ -384,14 +441,10 @@
     <!-- Barre de progression du scroll -->
     <div id="scrollProgress" aria-hidden="true" class="fixed left-0 top-0 z-[60] h-1 w-full origin-left scale-x-0 bg-gradient-to-r from-primary to-secondary"></div>
 
-    <!-- Arrière-plan animé -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div class="absolute -left-24 top-20 h-96 w-96 rounded-full bg-primary/15 blur-3xl animate-blob motion-reduce:animate-none"></div>
-        <div class="absolute -right-24 bottom-10 h-[28rem] w-[28rem] rounded-full bg-secondary/20 blur-3xl animate-blob [animation-delay:-7s] motion-reduce:animate-none"></div>
-    </div>
+    <!-- Arrière-plan : géré par glass.css (body.art-glass) -->
 
     <!-- ===== HEADER ===== -->
-    <header id="header" class="fixed top-0 z-50 flex w-full items-center justify-between bg-black/95 px-[5%] py-4 shadow-[0_2px_20px_rgba(255,136,0,0.2)] backdrop-blur-[20px] transition-all duration-300 animate-fade-down motion-reduce:animate-none">
+    <header id="header" class="glass-nav fixed top-0 z-50 flex w-full items-center justify-between px-[5%] py-4 transition-all duration-300 animate-fade-down motion-reduce:animate-none">
         <a href="#accueil" id="logo" class="block h-12 w-12 overflow-hidden rounded-full border-4 border-primary no-underline transition-all duration-300 hover:rotate-6 hover:shadow-[0_0_18px_rgba(255,136,0,0.6)]" aria-label="Retour à l'accueil">
             <img src="./assets/logo1.PNG" alt="Logo Adam Poussi" class="h-full w-full object-cover transition-transform duration-300 hover:scale-110">
         </a>
@@ -420,22 +473,22 @@
         <!-- ===== SECTION ACCUEIL ===== -->
         <section id="accueil" class="home relative flex min-h-[calc(100svh-5rem)] flex-col items-center justify-between gap-10 py-10 md:min-h-screen md:flex-row md:gap-12 md:p-8">
             <div class="home-content max-w-lg flex-1">
-                <h1 class="mb-4 text-4xl md:text-5xl lg:text-6xl animate-fade-up motion-reduce:animate-none [animation-delay:200ms]">
-                    <span class="bg-gradient-to-r from-primary via-white to-primary bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient motion-reduce:animate-none">Adam Poussi</span>
+                <h1 class="mb-4 font-display text-4xl md:text-5xl lg:text-6xl animate-fade-up motion-reduce:animate-none [animation-delay:200ms]">
+                    <span class="shine-text">Adam Poussi</span>
                 </h1>
                 <h2 class="mb-2 text-xl font-light text-white md:text-2xl lg:text-3xl animate-fade-up motion-reduce:animate-none [animation-delay:400ms]">Développeur web &amp; data au service de décisions fiables</h2>
                 <h3 class="mb-6 text-lg font-light text-white md:text-xl lg:text-2xl animate-fade-up motion-reduce:animate-none [animation-delay:600ms]">Je suis <span class="multiple text-orange-500"></span></h3>
                 <p class="mb-6 text-base leading-relaxed text-gray-300 md:text-lg animate-fade-up motion-reduce:animate-none [animation-delay:800ms]">Je conçois des applications web et des pipelines de données — notamment en santé (DHIS2) — pour collecter, fiabiliser et valoriser l’information. Ouvert aux opportunités d’emploi comme aux missions freelance.</p>
 
                 <div class="mb-8 flex flex-col gap-3 sm:flex-row animate-fade-up motion-reduce:animate-none [animation-delay:900ms]">
-                    <a href="#projets" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-light px-6 py-3 text-sm font-semibold text-white no-underline shadow-[0_10px_30px_rgba(255,136,0,0.35)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(255,136,0,0.5)] active:scale-95">Voir mes réalisations</a>
-                    <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-medium text-white no-underline transition-all duration-300 hover:-translate-y-1 hover:border-secondary/60 hover:bg-white/10 active:scale-95">Me contacter</a>
+                    <a href="#projets" class="glass-btn inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white no-underline active:scale-95">Voir mes réalisations</a>
+                    <a href="#contact" class="glass-btn-ghost inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white no-underline active:scale-95">Me contacter</a>
                 </div>
 
                 <div class="social-media flex flex-wrap gap-4 animate-fade-up motion-reduce:animate-none [animation-delay:1000ms]">
-                    <a href="https://wa.me/+2250758280357" target="_blank" rel="noopener noreferrer" class="flex h-14 w-14 items-center justify-center rounded-full border border-primary text-xl text-primary transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(120,119,198,0.7)] active:scale-95" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://www.linkedin.com/in/adam-poussi-66218b9a" target="_blank" rel="noopener noreferrer" class="flex h-14 w-14 items-center justify-center rounded-full border border-primary text-xl text-primary transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(120,119,198,0.7)] active:scale-95" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/Rosky07" target="_blank" rel="noopener noreferrer" class="flex h-14 w-14 items-center justify-center rounded-full border border-primary text-xl text-primary transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(120,119,198,0.7)] active:scale-95" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://wa.me/+2250758280357" target="_blank" rel="noopener noreferrer" class="glass-chip flex h-14 w-14 items-center justify-center rounded-full text-xl text-primary active:scale-95" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.linkedin.com/in/adam-poussi-66218b9a" target="_blank" rel="noopener noreferrer" class="glass-chip flex h-14 w-14 items-center justify-center rounded-full text-xl text-primary active:scale-95" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/Rosky07" target="_blank" rel="noopener noreferrer" class="glass-chip flex h-14 w-14 items-center justify-center rounded-full text-xl text-primary active:scale-95" aria-label="GitHub"><i class="fab fa-github"></i></a>
                 </div>
             </div>
 
@@ -504,7 +557,7 @@
                 href="./assets/CVAdam.pdf"
                 id="downloadCV"
                 download="CV-Adam-Poussi.pdf"
-                class="btn-cv group relative mt-4 inline-block cursor-pointer overflow-hidden rounded-full bg-gradient-to-r from-primary to-primary-light px-8 py-4 font-semibold text-white no-underline shadow-[0_10px_30px_rgba(255,136,0,0.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(255,136,0,0.6)] active:scale-95 before:pointer-events-none before:absolute before:inset-y-0 before:left-[-100%] before:w-full before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-all before:duration-700 before:content-[''] hover:before:left-full"
+                class="glass-btn btn-cv group relative mt-4 inline-block cursor-pointer overflow-hidden rounded-full px-8 py-4 font-semibold text-white no-underline active:scale-95"
               >
                 <i
                   class="fas fa-download mr-2 transition-transform duration-300 group-hover:translate-y-0.5"
@@ -533,7 +586,7 @@
                 <div class="mb-12 grid grid-cols-1 md:mb-24 items-start gap-8 md:grid-cols-[1fr_80px_1fr]">
                     <div class="order-1 md:order-1 md:text-right" data-reveal="left">
                         <span class="text-lg font-semibold text-primary">Février 2023 - Présent</span>
-                        <div class="mt-4 rounded-3xl border border-white/15 bg-white/10 p-6 shadow-lg backdrop-blur-[20px] md:p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel mt-4 rounded-3xl p-6 md:p-8 motion-reduce:transition-none">
                             <h3 class="mb-2 text-xl text-white md:text-2xl">Gestionnaire de Données Sanitaire</h3>
                             <h4 class="mb-4 text-primary">EPHD de Ferkessédougou</h4>
                             <ul class="space-y-3 text-left text-gray-300">
@@ -567,7 +620,7 @@
 
                     <div class="order-1 md:order-3" data-reveal="right">
                         <span class="text-lg font-semibold text-primary">Mars 2018 - Juin 2018</span>
-                        <div class="mt-4 rounded-3xl border border-white/15 bg-white/10 p-6 shadow-lg backdrop-blur-[20px] md:p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel mt-4 rounded-3xl p-6 md:p-8 motion-reduce:transition-none">
                             <h3 class="mb-2 text-xl text-white md:text-2xl">Stagiaire en Développement Web</h3>
                             <h4 class="mb-4 text-primary">Panel Consultings – Abidjan</h4>
                             <ul class="space-y-3 text-gray-300">
@@ -583,7 +636,7 @@
                 <div class="grid grid-cols-1 items-start gap-8 md:grid-cols-[1fr_80px_1fr]">
                     <div class="order-1 md:order-1 md:text-right" data-reveal="left">
                         <span class="text-lg font-semibold text-primary">Mars 2018 - Juin 2018</span>
-                        <div class="mt-4 rounded-3xl border border-white/15 bg-white/10 p-6 shadow-lg backdrop-blur-[20px] md:p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel mt-4 rounded-3xl p-6 md:p-8 motion-reduce:transition-none">
                             <h3 class="mb-2 text-xl text-white md:text-2xl">Formateur en Programmation (DevKids)</h3>
                             <h4 class="mb-4 text-primary">Panel Consultings</h4>
                             <ul class="space-y-3 text-left text-gray-300">
@@ -617,7 +670,7 @@
 
             <div class="mt-12 grid grid-cols-1 gap-8 md:mt-16 lg:grid-cols-3">
                 <!-- Cas 1 : DHIS2 -->
-                <article data-reveal="up" data-delay="0" class="group flex h-full flex-col rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-[20px] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8">
+                <article data-reveal="up" data-delay="0" class="glass-panel group flex h-full flex-col rounded-3xl p-6 motion-reduce:transition-none md:p-8">
                     <div class="mb-4 flex items-center justify-between gap-3">
                         <span class="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium uppercase tracking-wide text-primary">Data &amp; Santé</span>
                         <i class="fas fa-notes-medical text-2xl text-primary/80 transition-transform duration-300 group-hover:scale-110" aria-hidden="true"></i>
@@ -641,7 +694,7 @@
                 </article>
 
                 <!-- Cas 2 : E-commerce -->
-                <article data-reveal="up" data-delay="120" class="group flex h-full flex-col rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-[20px] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8">
+                <article data-reveal="up" data-delay="120" class="glass-panel group flex h-full flex-col rounded-3xl p-6 motion-reduce:transition-none md:p-8">
                     <div class="mb-4 flex items-center justify-between gap-3">
                         <span class="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium uppercase tracking-wide text-primary">Web</span>
                         <i class="fas fa-store text-2xl text-primary/80 transition-transform duration-300 group-hover:scale-110" aria-hidden="true"></i>
@@ -665,7 +718,7 @@
                 </article>
 
                 <!-- Cas 3 : Formation DevKids -->
-                <article data-reveal="up" data-delay="240" class="group flex h-full flex-col rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-[20px] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-8">
+                <article data-reveal="up" data-delay="240" class="glass-panel group flex h-full flex-col rounded-3xl p-6 motion-reduce:transition-none md:p-8">
                     <div class="mb-4 flex items-center justify-between gap-3">
                         <span class="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-medium uppercase tracking-wide text-primary">Formation</span>
                         <i class="fas fa-chalkboard-teacher text-2xl text-primary/80 transition-transform duration-300 group-hover:scale-110" aria-hidden="true"></i>
@@ -703,7 +756,7 @@
           <!-- Développeur Web -->
           <div data-reveal="up" data-delay="0">
             <article
-              class="group relative h-full overflow-hidden rounded-3xl border border-white/15 bg-white/10 p-8 text-left backdrop-blur-[20px] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              class="glass-panel group relative h-full overflow-hidden rounded-3xl p-8 text-left motion-reduce:transition-none"
             >
               <div class="mb-4 flex justify-center">
                 <i
@@ -746,7 +799,7 @@
 
                 <!-- Data Analyst -->
                 <div data-reveal="up" data-delay="120">
-                    <article class="group relative h-full overflow-hidden rounded-3xl border border-white/15 bg-white/10 p-8 text-left backdrop-blur-[20px] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    <article class="glass-panel group relative h-full overflow-hidden rounded-3xl p-8 text-left motion-reduce:transition-none">
                         <div class="mb-4 flex justify-center"><i class="fas fa-chart-line inline-block bg-gradient-to-r from-green-400 to-green-600 bg-clip-text text-4xl text-transparent transition-transform duration-300 group-hover:scale-110" aria-hidden="true"></i></div>
                         <h3 class="mb-3 text-center text-xl font-semibold text-white transition-colors duration-300 group-hover:text-violet-200">Data Analyst</h3>
                         <p class="mb-4 text-sm leading-relaxed text-gray-300">Analyse et visualisation de données, avec un ancrage fort dans le secteur sanitaire.</p>
@@ -762,7 +815,7 @@
           <!-- Base de données -->
           <div data-reveal="up" data-delay="240">
             <article
-              class="group relative h-full overflow-hidden rounded-3xl border border-white/15 bg-white/10 p-8 text-left backdrop-blur-[20px] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              class="glass-panel group relative h-full overflow-hidden rounded-3xl p-8 text-left motion-reduce:transition-none"
             >
               <div class="mb-4 flex justify-center">
                 <i
@@ -806,7 +859,7 @@
           <!-- Backend -->
           <div data-reveal="up" data-delay="360">
             <article
-              class="group relative h-full overflow-hidden rounded-3xl border border-white/15 bg-white/10 p-8 text-left backdrop-blur-[20px] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              class="glass-panel group relative h-full overflow-hidden rounded-3xl p-8 text-left motion-reduce:transition-none"
             >
               <div class="mb-4 flex justify-center">
                 <i
@@ -849,7 +902,7 @@
         </div>
 
             <!-- ===== COMPÉTENCES TECHNIQUES ===== -->
-            <div class="technical-skills mt-20 rounded-3xl border border-white/10 bg-white/5 p-5 sm:p-8 lg:p-10 backdrop-blur-[20px]" data-reveal="up">
+            <div class="glass-panel technical-skills mt-20 rounded-3xl p-5 sm:p-8 lg:p-10" data-reveal="up">
                 <div class="mb-12 text-center">
                     <h3 class="text-xl text-white md:text-2xl lg:text-3xl">Compétences Techniques</h3>
                     <span data-grow aria-hidden="true" class="mx-auto mt-3 block h-1 w-16 origin-center scale-x-0 rounded bg-gradient-to-r from-primary to-primary-light transition-transform delay-300 duration-700 motion-reduce:transition-none"></span>
@@ -859,7 +912,7 @@
 
                     <!-- HTML / CSS -->
                     <div data-reveal="up" data-delay="0">
-                        <div class="skill-item h-full rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel skill-item h-full rounded-2xl p-5 sm:p-6 motion-reduce:transition-none">
                             <div class="mb-2 flex items-center justify-between">
                                 <span class="text-base font-medium text-white">HTML / CSS</span>
                                 <span class="skill-percent min-w-[45px] text-right text-base font-semibold text-primary">0%</span>
@@ -873,7 +926,7 @@
 
                     <!-- Bootstrap -->
                     <div data-reveal="up" data-delay="80">
-                        <div class="skill-item h-full rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel skill-item h-full rounded-2xl p-5 sm:p-6 motion-reduce:transition-none">
                             <div class="mb-2 flex items-center justify-between">
                                 <span class="text-base font-medium text-white">Bootstrap</span>
                                 <span class="skill-percent min-w-[45px] text-right text-base font-semibold text-primary">0%</span>
@@ -887,7 +940,7 @@
 
                     <!-- Tailwindcss -->
                     <div data-reveal="up" data-delay="160">
-                        <div class="skill-item h-full rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel skill-item h-full rounded-2xl p-5 sm:p-6 motion-reduce:transition-none">
                             <div class="mb-2 flex items-center justify-between">
                                 <span class="text-base font-medium text-white">Tailwindcss</span>
                                 <span class="skill-percent min-w-[45px] text-right text-base font-semibold text-primary">0%</span>
@@ -901,7 +954,7 @@
 
                     <!-- JavaScript -->
                     <div data-reveal="up" data-delay="0">
-                        <div class="skill-item h-full rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel skill-item h-full rounded-2xl p-5 sm:p-6 motion-reduce:transition-none">
                             <div class="mb-2 flex items-center justify-between">
                                 <span class="text-base font-medium text-white">JavaScript</span>
                                 <span class="skill-percent min-w-[45px] text-right text-base font-semibold text-primary">0%</span>
@@ -915,7 +968,7 @@
 
                     <!-- PHP / MySQL -->
                     <div data-reveal="up" data-delay="80">
-                        <div class="skill-item h-full rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel skill-item h-full rounded-2xl p-5 sm:p-6 motion-reduce:transition-none">
                             <div class="mb-2 flex items-center justify-between">
                                 <span class="text-base font-medium text-white">PHP / MySQL</span>
                                 <span class="skill-percent min-w-[45px] text-right text-base font-semibold text-primary">0%</span>
@@ -929,7 +982,7 @@
 
                     <!-- Python -->
                     <div data-reveal="up" data-delay="160">
-                        <div class="skill-item h-full rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel skill-item h-full rounded-2xl p-5 sm:p-6 motion-reduce:transition-none">
                             <div class="mb-2 flex items-center justify-between">
                                 <span class="text-base font-medium text-white">Python</span>
                                 <span class="skill-percent min-w-[45px] text-right text-base font-semibold text-primary">0%</span>
@@ -943,7 +996,7 @@
 
                     <!-- Excel -->
                     <div data-reveal="up" data-delay="0">
-                        <div class="skill-item h-full rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel skill-item h-full rounded-2xl p-5 sm:p-6 motion-reduce:transition-none">
                             <div class="mb-2 flex items-center justify-between">
                                 <span class="text-base font-medium text-white">Excel</span>
                                 <span class="skill-percent min-w-[45px] text-right text-base font-semibold text-primary">0%</span>
@@ -957,7 +1010,7 @@
 
                     <!-- Power BI -->
                     <div data-reveal="up" data-delay="80">
-                        <div class="skill-item h-full rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel skill-item h-full rounded-2xl p-5 sm:p-6 motion-reduce:transition-none">
                             <div class="mb-2 flex items-center justify-between">
                                 <span class="text-base font-medium text-white">Power BI</span>
                                 <span class="skill-percent min-w-[45px] text-right text-base font-semibold text-primary">0%</span>
@@ -971,7 +1024,7 @@
 
                     <!-- DHIS2 -->
                     <div data-reveal="up" data-delay="160">
-                        <div class="skill-item h-full rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel skill-item h-full rounded-2xl p-5 sm:p-6 motion-reduce:transition-none">
                             <div class="mb-2 flex items-center justify-between">
                                 <span class="text-base font-medium text-white">DHIS2</span>
                                 <span class="skill-percent min-w-[45px] text-right text-base font-semibold text-primary">0%</span>
@@ -985,7 +1038,7 @@
 
                     <!-- Git / GitHub -->
                     <div data-reveal="up" data-delay="0">
-                        <div class="skill-item h-full rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <div class="glass-panel skill-item h-full rounded-2xl p-5 sm:p-6 motion-reduce:transition-none">
                             <div class="mb-2 flex items-center justify-between">
                                 <span class="text-base font-medium text-white">Git / GitHub</span>
                                 <span class="skill-percent min-w-[45px] text-right text-base font-semibold text-primary">0%</span>
@@ -1013,7 +1066,7 @@
         >
           <div data-reveal="up" data-delay="0">
             <div
-              class="projet group h-full rounded-3xl border border-white/15 bg-white/10 p-8 text-center backdrop-blur-[20px] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              class="glass-panel projet group h-full rounded-3xl p-8 text-center motion-reduce:transition-none"
             >
               <i
                 class="fas fa-graduation-cap mb-4 inline-block text-4xl text-primary transition-transform duration-300 group-hover:scale-110"
@@ -1031,7 +1084,7 @@
           </div>
 
                 <div data-reveal="up" data-delay="120">
-                    <div class="projet group h-full rounded-3xl border border-white/15 bg-white/10 p-8 text-center backdrop-blur-[20px] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    <div class="glass-panel projet group h-full rounded-3xl p-8 text-center motion-reduce:transition-none">
                         <i class="fas fa-laptop-code mb-4 inline-block text-4xl text-primary transition-transform duration-300 group-hover:scale-110" aria-hidden="true"></i>
                         <h3 class="mb-4 text-xl text-white">2020</h3>
                         <h4 class="mb-4 text-xl text-orange-400">Licence Informatique à ITES II Plateaux Abidjan</h4>
@@ -1041,7 +1094,7 @@
 
           <div data-reveal="up" data-delay="240">
             <div
-              class="projet group h-full rounded-3xl border border-white/15 bg-white/10 p-8 text-center backdrop-blur-[20px] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              class="glass-panel projet group h-full rounded-3xl p-8 text-center motion-reduce:transition-none"
             >
               <i
                 class="fas fa-database mb-4 inline-block text-4xl text-primary transition-transform duration-300 group-hover:scale-110"
@@ -1060,7 +1113,7 @@
 
           <div data-reveal="up" data-delay="360">
             <div
-              class="projet group h-full rounded-3xl border border-white/15 bg-white/10 p-8 text-center backdrop-blur-[20px] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-secondary/60 hover:bg-white/[0.12] hover:shadow-[0_14px_32px_-12px_rgba(120,119,198,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              class="glass-panel projet group h-full rounded-3xl p-8 text-center motion-reduce:transition-none"
             >
               <i
                 class="fas fa-school mb-4 inline-block text-4xl text-primary transition-transform duration-300 group-hover:scale-110"
@@ -1091,17 +1144,17 @@
             <form id="contact-form" class="mt-12 flex flex-col gap-6 md:mt-16" data-reveal="up">
                 <div class="form-group flex flex-col text-left">
                     <label for="from_name" class="mb-2 font-medium text-white">Nom &amp; Prénom :</label>
-                    <input type="text" id="from_name" name="from_name" autocomplete="name" placeholder="Votre nom complet" required class="rounded-xl border-2 border-white/20 bg-white/10 p-4 text-white placeholder-gray-400 transition-all duration-300 focus:border-primary focus:bg-white/15 focus:shadow-[0_0_20px_rgba(255,136,0,0.3)] focus:outline-none">
+                    <input type="text" id="from_name" name="from_name" autocomplete="name" placeholder="Votre nom complet" required class="glass-field rounded-xl border-2 p-4 text-white placeholder-gray-400 transition-all duration-300 focus:outline-none">
                 </div>
 
                 <div class="form-group flex flex-col text-left">
                     <label for="from_email" class="mb-2 font-medium text-white">Email :</label>
-                    <input type="email" id="from_email" name="from_email" autocomplete="email" placeholder="Votre adresse email" required class="rounded-xl border-2 border-white/20 bg-white/10 p-4 text-white placeholder-gray-400 transition-all duration-300 focus:border-primary focus:bg-white/15 focus:shadow-[0_0_20px_rgba(255,136,0,0.3)] focus:outline-none">
+                    <input type="email" id="from_email" name="from_email" autocomplete="email" placeholder="Votre adresse email" required class="glass-field rounded-xl border-2 p-4 text-white placeholder-gray-400 transition-all duration-300 focus:outline-none">
                 </div>
 
                 <div class="form-group flex flex-col text-left">
                     <label for="subject" class="mb-2 font-medium text-white">Objet :</label>
-                    <select id="subject" name="subject" required class="rounded-xl border-2 border-white/20 bg-white/10 p-4 text-white transition-all duration-300 focus:border-primary focus:bg-white/15 focus:shadow-[0_0_20px_rgba(255,136,0,0.3)] focus:outline-none [&>option]:bg-bg-dark [&>option]:text-white">
+                    <select id="subject" name="subject" required class="glass-field rounded-xl border-2 p-4 text-white transition-all duration-300 focus:outline-none [&>option]:bg-bg-dark [&>option]:text-white">
                         <option value="" disabled selected>Sélectionnez un objet</option>
                         <option value="Opportunité d'emploi">Opportunité d'emploi</option>
                         <option value="Mission freelance">Mission freelance</option>
@@ -1111,10 +1164,10 @@
 
                 <div class="form-group flex flex-col text-left">
                     <label for="message" class="mb-2 font-medium text-white">Message :</label>
-                    <textarea id="message" name="message" rows="5" placeholder="Parlez-moi du poste, du projet ou de votre besoin…" required class="min-h-[150px] resize-none rounded-xl border-2 border-white/20 bg-white/10 p-4 text-white placeholder-gray-400 transition-all duration-300 focus:border-primary focus:bg-white/15 focus:shadow-[0_0_20px_rgba(255,136,0,0.3)] focus:outline-none"></textarea>
+                    <textarea id="message" name="message" rows="5" placeholder="Parlez-moi du poste, du projet ou de votre besoin…" required class="glass-field min-h-[150px] resize-none rounded-xl border-2 p-4 text-white placeholder-gray-400 transition-all duration-300 focus:outline-none"></textarea>
                 </div>
 
-                <button type="submit" class="btn-submit group relative mt-4 cursor-pointer overflow-hidden rounded-full border-none bg-gradient-to-r from-primary to-primary-light px-12 py-4 text-lg font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(255,136,0,0.6)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 before:pointer-events-none before:absolute before:inset-y-0 before:left-[-100%] before:w-full before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-all before:duration-700 before:content-[''] hover:before:left-full">
+                <button type="submit" class="glass-btn btn-submit group relative mt-4 cursor-pointer overflow-hidden rounded-full border-none px-12 py-4 text-lg font-semibold text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-60">
                     Envoyer <i class="fas fa-paper-plane ml-2 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"></i>
                 </button>
             </form>
@@ -1123,7 +1176,7 @@
 
     <!-- ===== FOOTER ===== -->
     <footer
-      class="footer relative mt-20 overflow-hidden border-t border-orange-500/30 bg-black/95 backdrop-blur-[20px] before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-gradient-to-r before:from-primary before:to-secondary before:content-['']"
+      class="glass-footer footer relative mt-20 overflow-hidden border-t border-orange-500/30 before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:bg-gradient-to-r before:from-primary before:to-secondary before:content-['']"
     >
       <div
         class="footer-content mx-auto grid max-w-7xl grid-cols-1 gap-12 px-[5%] pb-8 pt-12 md:grid-cols-2 lg:grid-cols-4"
@@ -1142,7 +1195,7 @@
               href="https://wa.me/+2250758280357"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-lg text-white backdrop-blur-[10px] transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary/20 hover:shadow-[0_8px_20px_-6px_rgba(120,119,198,0.7)] active:scale-95"
+              class="glass-chip flex h-12 w-12 items-center justify-center rounded-xl text-lg text-white active:scale-95"
               aria-label="WhatsApp"
               ><i class="fab fa-whatsapp"></i
             ></a>
@@ -1150,7 +1203,7 @@
               href="https://www.linkedin.com/in/adam-poussi-66218b9a"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-lg text-white backdrop-blur-[10px] transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary/20 hover:shadow-[0_8px_20px_-6px_rgba(120,119,198,0.7)] active:scale-95"
+              class="glass-chip flex h-12 w-12 items-center justify-center rounded-xl text-lg text-white active:scale-95"
               aria-label="LinkedIn"
               ><i class="fab fa-linkedin"></i
             ></a>
@@ -1158,7 +1211,7 @@
               href="https://github.com/Rosky07"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-lg text-white backdrop-blur-[10px] transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:bg-secondary/20 hover:shadow-[0_8px_20px_-6px_rgba(120,119,198,0.7)] active:scale-95"
+              class="glass-chip flex h-12 w-12 items-center justify-center rounded-xl text-lg text-white active:scale-95"
               aria-label="GitHub"
               ><i class="fab fa-github"></i
             ></a>
@@ -1202,10 +1255,10 @@
 
     <!-- Popup de confirmation -->
     <div id="popup" class="hidden fixed inset-0 z-[3000] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="popup-title">
-        <div class="popup-content w-full max-w-sm rounded-3xl border border-white/20 bg-bg-dark p-8 text-center shadow-[0_20px_60px_rgba(255,136,0,0.25)] animate-pop-in motion-reduce:animate-none">
-            <h3 id="popup-title" class="mb-2 text-2xl font-semibold text-white">Message envoyé 🎉</h3>
+        <div class="glass-panel popup-content w-full max-w-sm rounded-3xl p-8 text-center animate-pop-in motion-reduce:animate-none">
+            <h3 id="popup-title" class="mb-2 font-display text-2xl font-semibold text-white">Message envoyé</h3>
             <p class="mb-6 text-gray-300">Votre message a été transmis avec succès.</p>
-            <button id="popup-close" class="cursor-pointer rounded-full bg-gradient-to-r from-primary to-primary-light px-8 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_rgba(255,136,0,0.5)] active:scale-95">OK</button>
+            <button id="popup-close" class="glass-btn cursor-pointer rounded-full px-8 py-3 font-semibold text-white active:scale-95">OK</button>
         </div>
     </div>
 
@@ -1215,7 +1268,7 @@
     </div>
 
     <!-- Bouton Remonter en haut -->
-    <button id="backToTop" aria-label="Remonter en haut" title="Remonter en haut" class="pointer-events-none invisible fixed bottom-5 right-5 z-[2000] flex h-12 w-12 translate-y-3 cursor-pointer items-center justify-center rounded-full border-none bg-primary text-white opacity-0 shadow-[0_8px_20px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-1 hover:bg-primary-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+    <button id="backToTop" aria-label="Remonter en haut" title="Remonter en haut" class="glass-btn pointer-events-none invisible fixed bottom-5 right-5 z-[2000] flex h-12 w-12 translate-y-3 cursor-pointer items-center justify-center rounded-full border-none text-white opacity-0 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 fill-white" aria-hidden="true"><path d="M12 8l-6 8h12z"/></svg>
     </button>
 
@@ -1257,7 +1310,13 @@
                     } else {
                         window.scrollTo({ top: 0, behavior: 'instant' });
                     }
-                    setTimeout(() => landing.remove(), 800);
+                    setTimeout(() => {
+                        landing.remove();
+                        if (target === '#contact') {
+                            const focusField = document.getElementById('from_name');
+                            if (focusField) focusField.focus({ preventScroll: true });
+                        }
+                    }, 800);
                 }, reduce ? 0 : 250);
             };
 
@@ -1313,6 +1372,20 @@
                 landing.remove();
             }
 
+            /* ---------- Lumière ambiante Liquid Glass (souris) ---------- */
+            if (!reduce) {
+                let lightRaf = 0;
+                window.addEventListener('pointermove', (e) => {
+                    if (e.pointerType !== 'mouse') return;
+                    if (lightRaf) return;
+                    lightRaf = requestAnimationFrame(() => {
+                        document.documentElement.style.setProperty('--mx', (e.clientX / window.innerWidth) * 100 + '%');
+                        document.documentElement.style.setProperty('--my', (e.clientY / window.innerHeight) * 100 + '%');
+                        lightRaf = 0;
+                    });
+                }, { passive: true });
+            }
+
             /* ---------- Menu mobile ---------- */
             const menuToggle = document.getElementById('menuToggle');
             const navbar = document.getElementById('navbar');
@@ -1356,7 +1429,7 @@
                 const max = document.documentElement.scrollHeight - window.innerHeight;
                 const ratio = max > 0 ? window.scrollY / max : 0;
                 progress.style.transform = `scaleX(${ratio})`;
-                header.classList.toggle('bg-black', window.scrollY > 40);
+                header.classList.toggle('is-solid', window.scrollY > 40);
                 btnHidden.forEach((c) => backToTop.classList.toggle(c, window.scrollY <= 400));
                 ticking = false;
             };
@@ -1509,6 +1582,10 @@
                 }, { rootMargin: '-40% 0px -55% 0px' });
                 document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
             }
+
+            /* ---------- Année du footer ---------- */
+            const yearEl = document.getElementById('footer-year');
+            if (yearEl) yearEl.textContent = String(new Date().getFullYear());
         })();
     </script>
 

@@ -1,0 +1,339 @@
+/* =====================================================
+   Liquid Glass (web) — Adam Poussi Portfolio
+   Adaptation CSS de l’esprit iOS Liquid Glass :
+   flou, saturation, reflet spéculaire, réaction au pointeur.
+   ===================================================== */
+
+:root {
+  --glass-blur: 22px;
+  --glass-saturate: 165%;
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-strong: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-edge: rgba(255, 255, 255, 0.38);
+  --glass-tint: rgba(255, 136, 0, 0.08);
+  --glass-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+  --surface-deep: #06070b;
+  --surface-mid: #0c1018;
+  --accent: #ff8800;
+  --accent-soft: #ffaa44;
+  --steel: #6b8f9e;
+  --mx: 50%;
+  --my: 40%;
+}
+
+/* Fond atmosphérique — pas un aplats */
+body.art-glass {
+  background:
+    radial-gradient(1200px 700px at var(--mx) var(--my), rgba(255, 136, 0, 0.09), transparent 55%),
+    radial-gradient(900px 500px at 85% 10%, rgba(107, 143, 158, 0.14), transparent 50%),
+    radial-gradient(800px 600px at 10% 90%, rgba(255, 136, 0, 0.06), transparent 45%),
+    linear-gradient(165deg, var(--surface-deep) 0%, var(--surface-mid) 48%, #0a0c12 100%);
+  background-attachment: fixed;
+}
+
+@supports not (background-attachment: fixed) {
+  body.art-glass {
+    background-attachment: scroll;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+#landing-title,
+.font-display {
+  font-family: "Syne", "Manrope", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ----- Panneau verre ----- */
+.glass-panel {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.04) 42%,
+      var(--glass-tint) 100%
+    );
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 38%,
+    rgba(255, 255, 255, 0.1) 48%,
+    transparent 58%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  background-position: 120% 0;
+  opacity: 0;
+  transition:
+    opacity 0.45s ease,
+    background-position 0.8s ease;
+}
+
+.glass-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 170, 68, 0.45);
+  box-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 136, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(-4px);
+}
+
+.glass-panel:hover::before {
+  opacity: 1;
+  background-position: -40% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-panel,
+  .glass-panel::before,
+  .glass-nav,
+  .glass-btn,
+  .glass-btn-ghost,
+  .shine-sweep::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .glass-panel:hover {
+    transform: none;
+  }
+}
+
+/* ----- Nav verre ----- */
+.glass-nav {
+  background: rgba(8, 10, 14, 0.55) !important;
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-nav.is-solid {
+  background: rgba(6, 8, 12, 0.82) !important;
+}
+
+/* ----- Boutons ----- */
+.glass-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-soft) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 12px 32px rgba(255, 136, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.glass-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.glass-btn:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 40px rgba(255, 136, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.glass-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.glass-btn-ghost {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.glass-btn-ghost:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(107, 143, 158, 0.65);
+}
+
+/* ----- Landing ----- */
+.glass-landing-stage {
+  position: relative;
+}
+
+.glass-landing-card {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+@media (min-width: 640px) {
+  .glass-landing-card {
+    padding: 2rem 2.5rem;
+  }
+}
+
+/* Portrait : halo verre plutôt que glow violet */
+.profile-shell {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 170, 68, 0.95),
+    rgba(255, 136, 0, 0.2) 48%,
+    rgba(107, 143, 158, 0.55)
+  ) !important;
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(255, 136, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+.profile-shell::before {
+  border-color: rgba(255, 170, 68, 0.35) !important;
+}
+
+/* Inputs verre */
+.glass-field {
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-field:focus {
+  border-color: rgba(255, 136, 0, 0.7) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow:
+    0 0 0 3px rgba(255, 136, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Footer verre */
+.glass-footer {
+  background: rgba(4, 6, 10, 0.72) !important;
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+/* Trait de section plus raffiné */
+.art-rule {
+  height: 2px;
+  width: 4.5rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft), var(--steel));
+  box-shadow: 0 0 16px rgba(255, 136, 0, 0.35);
+}
+
+/* Shine sur le titre hero */
+.shine-sweep {
+  position: relative;
+}
+
+@keyframes glass-shine {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+.shine-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--accent) 0%,
+    #fff 35%,
+    var(--accent-soft) 50%,
+    #fff 65%,
+    var(--accent) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glass-shine 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine-text {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
+
+/* Social glass chips */
+.glass-chip {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.glass-chip:hover {
+  transform: translateY(-3px);
+  background: rgba(107, 143, 158, 0.25);
+  border-color: rgba(107, 143, 158, 0.7);
+  color: #fff;
+}
